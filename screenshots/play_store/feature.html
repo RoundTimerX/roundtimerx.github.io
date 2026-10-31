@@ -1,0 +1,38 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1024px;height:500px;background:#0e0e0f;overflow:hidden;font-family:"Liberation Sans",Arial,Helvetica,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(circle at 66% 50%,rgba(255,138,0,.10),transparent 45%)}
+.r{position:absolute;border:1px solid rgba(255,138,0,.10);border-radius:50%}
+/* safe zone: x 160..864 */
+.wrap{position:absolute;left:170px;width:684px;top:0;height:500px;display:flex;align-items:center;justify-content:space-between}
+.txt{width:340px}
+.eyebrow{color:#ff8a00;letter-spacing:3px;font-size:12px;font-weight:700;margin-bottom:10px}
+h1{color:#fff;font-size:44px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
+h1 span{color:#ff8a00}
+p{color:#b5b5b5;font-size:15px;line-height:22px;margin:14px 0 16px}
+li{list-style:none;color:#b5b5b5;font-size:13.5px;line-height:24px;display:flex;align-items:center;gap:9px}
+li:before{content:"";width:6px;height:6px;border-radius:50%;background:#ff8a00}
+.ring{position:relative;width:290px;height:290px;border-radius:50%;background:#1b1b1c;box-shadow:0 0 50px rgba(255,138,0,.25)}
+.ring svg{position:absolute;inset:0}
+.in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.q{color:#ff8a00;letter-spacing:2px;font-size:12px}
+.t{color:#fff;font-size:62px;font-weight:700;line-height:70px}
+.tot{color:#888;font-size:12px;letter-spacing:1px}
+</style></head><body>
+<div class="bg"></div>
+<div class="r" style="width:640px;height:640px;left:290px;top:-70px"></div>
+<div class="wrap">
+ <div class="txt">
+  <div class="eyebrow">SPORTS TIMER</div>
+  <h1>Round<span>Timer</span>X</h1>
+  <p>Precision timing for every sport. Customizable periods, audio cues, and background service.</p>
+  <ul><li>Multi-period game formats</li><li>Text-to-speech announcements</li><li>Runs in the background</li></ul>
+ </div>
+ <div class="ring">
+  <svg viewBox="0 0 290 290"><circle cx="145" cy="145" r="138" fill="none" stroke="#2a2a2b" stroke-width="7"/>
+  <circle cx="145" cy="145" r="138" fill="none" stroke="#ff8a00" stroke-width="7" stroke-linecap="round" stroke-dasharray="650 867" transform="rotate(-90 145 145)"/></svg>
+  <div class="in"><div class="q">QUARTER 2</div><div class="t">07:32</div><div class="tot">Total: 17:32</div></div>
+ </div>
+</div>
+</body></html>

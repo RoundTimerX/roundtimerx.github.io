@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RoundTimerX — Interval timer for team sports and personal workouts</title>
-  <meta name="description" content="RoundTimerX is an interval timer for team sports and personal workouts. Customizable round formats, background service, audio cues, and more. Available on Android.">
+  <meta name="description" content="RoundTimerX is a round and interval timer for basketball, futsal, tabata and workouts. Quarters, rotations and breaks on one clock, with a voice countdown, a buzzer, and a timer that keeps running with the screen off. For Android.">
   <link rel="icon" href="logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="logo.svg">
   <meta name="theme-color" content="#FE9900">
@@ -19,7 +19,7 @@
   <meta property="og:url"         content="https://roundtimerx.github.io/">
   <meta property="og:site_name"   content="RoundTimerX">
   <meta property="og:title"       content="RoundTimerX — Interval timer for team sports and personal workouts">
-  <meta property="og:description" content="Build custom round sequences with audio cues, background timing, and a preset library. Precision interval timer for Android.">
+  <meta property="og:description" content="Round timer for basketball, futsal, tabata and workouts, with a voice countdown and a buzzer. Build your own game format once and keep your eyes on the court.">
   <meta property="og:image"       content="https://roundtimerx.github.io/social-preview.png">
   <meta property="og:image:width"  content="1200">
   <meta property="og:image:height" content="630">
@@ -27,7 +27,7 @@
   <!-- Twitter / X -->
   <meta name="twitter:card"        content="summary_large_image">
   <meta name="twitter:title"       content="RoundTimerX — Interval timer for team sports and personal workouts">
-  <meta name="twitter:description" content="Build custom round sequences with audio cues, background timing, and a preset library. Precision interval timer for Android.">
+  <meta name="twitter:description" content="Round timer for basketball, futsal, tabata and workouts, with a voice countdown and a buzzer. Build your own game format once and keep your eyes on the court.">
   <meta name="twitter:image"       content="https://roundtimerx.github.io/social-preview.png">
 
   <!-- Structured data -->
@@ -38,7 +38,7 @@
     "name": "RoundTimerX",
     "operatingSystem": "Android",
     "applicationCategory": "SportsApplication",
-    "description": "Interval timer for team sports and personal workouts. Build custom round sequences with audio cues, background timing, and a preset library.",
+    "description": "Round and interval timer for basketball, futsal, tabata and workouts. Build your own game format with nested periods, a voice countdown and a buzzer, and keep timing with the screen off.",
     "offers": {
       "@type": "Offer",
       "price": "0",
@@ -50,9 +50,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.min.js"></script>
-  <script>(function(){var s=localStorage.getItem('theme')||( window.matchMedia('(prefers-color-scheme:light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',s);})();</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <script>(function(){var s=null;try{s=localStorage.getItem('theme');}catch(e){}if(s!=='light'&&s!=='dark'){s=window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}document.documentElement.setAttribute('data-theme',s);})();</script>
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -61,11 +60,17 @@
       --bg-card:       #242323;
       --bg-elevated:   #2E2D2E;
       --orange:        #FE9900;
-      --orange-dim:    #c97a00;
       --orange-subtle: rgba(254, 153, 0, 0.12);
+      --accent-text:   #FE9900;
+      --accent-large:  #FE9900;
       --text:          #E8E7E4;
       --text-muted:    #9A9896;
       --border:        #363535;
+      --device:        #0E0E0E;
+      --phone-edge:    1px solid #3A3939;
+      --app-orange:    #FE9900;
+      --on-orange:     #1B1B1B;
+      --phone-shadow:  none;
       --radius:        14px;
       --radius-sm:     8px;
     }
@@ -75,16 +80,20 @@
       --bg-card:       #FFFFFF;
       --bg-elevated:   #ECEAE7;
       --orange:        #D98000;
-      --orange-dim:    #B36800;
-      --orange-subtle: rgba(217, 128, 0, 0.10);
+      --orange-subtle: rgba(217, 128, 0, 0.14);
+      --accent-text:   #955600;
+      --accent-large:  #BF7000;
       --text:          #1B1B1B;
-      --text-muted:    #706E6B;
+      --text-muted:    #64625F;
       --border:        #DDDBD7;
-      --radius:        14px;
-      --radius-sm:     8px;
+      --device:        #141414;
+      --phone-edge:    none;
+      --phone-shadow:  0 18px 48px -12px rgba(40, 30, 10, 0.22);
     }
 
-    html { scroll-behavior: smooth; }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
 
     body {
       font-family: 'Inter', system-ui, sans-serif;
@@ -94,24 +103,43 @@
       min-height: 100vh;
     }
 
+    ::selection { background: var(--orange); color: #1B1B1B; }
+
     a { color: inherit; text-decoration: none; }
+    p { text-wrap: pretty; }
+    h1, h2, h3 { text-wrap: balance; }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-text);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    .icon { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 
     /* ── Nav ── */
     nav {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 20px 16px;
-      max-width: 1100px;
+      padding: 20px 24px;
+      max-width: 1148px;
       margin: 0 auto;
     }
     nav img { width: 32px; height: 32px; border-radius: 7px; }
+    nav .wordmark {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    nav .wordmark span { color: var(--accent-text); }
     .theme-toggle {
       margin-left: auto;
       background: none;
       border: 1px solid var(--border);
       border-radius: 6px;
-      padding: 7px 9px;
+      padding: 9px;
       cursor: pointer;
       color: var(--text-muted);
       display: flex;
@@ -119,247 +147,181 @@
       transition: color 0.15s, border-color 0.15s;
     }
     .theme-toggle:hover { color: var(--text); border-color: var(--text-muted); }
-    .theme-toggle svg { width: 16px; height: 16px; }
-    [data-theme="dark"]  .icon-sun  { display: flex; }
     [data-theme="dark"]  .icon-moon { display: none; }
     [data-theme="light"] .icon-sun  { display: none; }
-    [data-theme="light"] .icon-moon { display: flex; }
-    nav .wordmark {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text);
+
+    /* ── Phone frame (real app screens) ── */
+    .phone {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: var(--phone-edge);
+      border-radius: 30px;
+      background: var(--device);
+      box-shadow: var(--phone-shadow);
+      overflow: hidden;
+      cursor: zoom-in;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    nav .wordmark span { color: var(--orange); }
+    .phone img { display: block; width: 100%; height: auto; }
+    .phone:focus-visible { outline-offset: 4px; border-radius: 30px; }
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+      .phone:hover { transform: translateY(-3px); }
+    }
 
     /* ── Hero ── */
     .hero {
-      text-align: center;
-      padding: 60px 16px 72px;
-      max-width: 700px;
+      max-width: 1148px;
       margin: 0 auto;
-    }
-    .hero-icon {
-      width: 96px;
-      height: 96px;
-      border-radius: 22px;
-      margin: 0 auto 28px;
-      display: block;
-      box-shadow: 0 8px 40px rgba(254, 153, 0, 0.2);
+      padding: 40px 24px 88px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 72px;
+      align-items: center;
     }
     .hero h1 {
-      font-size: clamp(2.4rem, 6vw, 3.4rem);
+      font-size: clamp(2.4rem, 5.4vw, 3.6rem);
       font-weight: 800;
       letter-spacing: -0.04em;
-      line-height: 1.1;
-      margin-bottom: 18px;
+      line-height: 1.06;
+      margin-bottom: 22px;
+      max-width: 12em;
     }
-    .hero h1 span { color: var(--orange); }
-    .hero p {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
+    .hero h1 span { color: var(--accent-large); }
+    .hero-lede {
+      font-size: clamp(1.05rem, 2.2vw, 1.2rem);
       color: var(--text-muted);
-      max-width: 520px;
-      margin: 0 auto 36px;
-      line-height: 1.7;
+      max-width: 34em;
+      line-height: 1.65;
+      margin-bottom: 32px;
     }
-    .hero-actions {
+    .install {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
-      justify-content: center;
       align-items: center;
-      position: relative;
-      z-index: 10;
+      gap: 14px 20px;
     }
-    .play-badge-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; cursor: default; }
-    .play-badge-wrap img { display: block; height: 64px; width: auto; border-radius: 10px; }
-    .play-badge-wrap a { pointer-events: auto; }
-    .coming-soon { font-size: 0.78rem; color: var(--text-muted); letter-spacing: 0.02em; }
+    .install a { display: inline-block; border-radius: 10px; }
+    .install img { display: block; height: 60px; width: auto; }
 
     /* ── Section common ── */
-    section { padding: 72px 16px; }
+    section { padding: 88px 24px; }
     .section-inner { max-width: 1100px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--orange);
-      margin-bottom: 10px;
-    }
     .section-title {
-      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-size: clamp(1.7rem, 4vw, 2.3rem);
       font-weight: 800;
       letter-spacing: -0.03em;
-      line-height: 1.2;
-      margin-bottom: 14px;
+      line-height: 1.15;
+      margin-bottom: 40px;
+      max-width: 20em;
     }
-    .section-subtitle {
-      color: var(--text-muted);
-      max-width: 560px;
-      font-size: 1rem;
-      line-height: 1.7;
-      margin-bottom: 48px;
-    }
+    .band { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
 
-    /* ── Use cases ── */
-    .use-cases { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .use-case-grid {
+    /* ── Who it's for ── */
+    .audiences {
+      list-style: none;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 24px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 40px;
     }
-    .use-case-card {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      text-align: center;
-    }
-    .use-case-card .icon {
-      font-size: 2.4rem;
-      margin-bottom: 14px;
-      display: block;
-    }
-    .use-case-card h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-    .use-case-card p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-
-    /* ── Features ── */
-    .features-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 20px;
-    }
-    .feature-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
-      transition: border-color 0.2s;
-    }
-    .feature-card:hover { border-color: #4a4949; }
-    .feature-icon {
-      width: 44px;
-      height: 44px;
-      background: var(--orange-subtle);
-      border-radius: var(--radius-sm);
+    .audiences li { border-top: 2px solid var(--orange); padding-top: 18px; }
+    .audiences h3 {
       display: flex;
       align-items: center;
-      justify-content: center;
-      margin-bottom: 18px;
-      color: var(--orange);
-    }
-    .feature-icon svg { width: 22px; height: 22px; stroke-width: 1.75; }
-    .feature-card h3 {
-      font-size: 1rem;
+      gap: 12px;
+      font-size: 1.1rem;
       font-weight: 700;
-      margin-bottom: 8px;
       letter-spacing: -0.01em;
+      margin-bottom: 10px;
     }
-    .feature-card p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
+    .audiences h3 img { width: 32px; height: 32px; flex-shrink: 0; }
+    .audiences p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
 
-    /* ── Screenshots ── */
-    .screenshots { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-    .screenshots-gallery {
+    /* ── Features grid ── */
+    .features {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-      max-width: 960px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 48px 32px;
     }
-    .screenshots-gallery img {
-      width: 100%;
-      height: auto;
-      display: block;
-      border-radius: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+    .feature { display: flex; flex-direction: column; gap: 24px; }
+    .feature .phone { order: -1; }
+    .feature h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 8px;
     }
-    [data-theme="light"] .screenshots-gallery img {
-      border-color: var(--border);
-      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
-    }
-    @media (max-width: 720px) {
-      .screenshots-gallery { max-width: 100%; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-    }
+    .feature p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
+    .feature p + p { margin-top: 10px; }
 
-    /* ── Lightbox ── */
-    .lightbox {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.88);
-      z-index: 1000;
-      align-items: center;
-      justify-content: center;
-      cursor: zoom-out;
-    }
-    .lightbox.open { display: flex; }
-    .lightbox img {
-      max-width: min(420px, 92vw);
-      max-height: 92vh;
-      width: auto;
-      height: auto;
-      border-radius: 20px;
-      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.8);
-      cursor: default;
-    }
-    .lightbox-close {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      background: none;
-      border: none;
-      color: #fff;
-      font-size: 2rem;
-      line-height: 1;
-      cursor: pointer;
-      opacity: 0.7;
-      padding: 4px 8px;
-    }
-    .lightbox-close:hover { opacity: 1; }
-    .screenshots-gallery img { cursor: zoom-in; }
+    /* ── Closing install ── */
+    .closing { text-align: center; }
+    .closing .section-title { margin: 0 auto 28px; }
+    .closing .install { justify-content: center; }
 
     /* ── Support ── */
-    .support {
-      text-align: center;
-      padding: 56px 16px;
-    }
-    .support p {
-      font-size: 0.9rem;
-      color: var(--text-muted);
-      margin-bottom: 20px;
-    }
+    .support { text-align: center; padding: 56px 24px; }
+    .support p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
     .bmc-btn {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #FFDD00;
-      color: #000000;
+      background: var(--app-orange);
+      color: var(--on-orange);
       font-weight: 700;
       font-size: 0.95rem;
       padding: 12px 22px;
       border-radius: 10px;
-      text-decoration: none;
-      transition: opacity 0.15s, transform 0.1s;
       letter-spacing: -0.01em;
+      transition: opacity 0.15s, transform 0.1s;
     }
-    .bmc-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .bmc-btn:hover { opacity: 0.88; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bmc-btn:hover { transform: translateY(-1px); }
+    }
+
+    /* ── Lightbox ── */
+    .lightbox {
+      border: none;
+      background: transparent;
+      max-width: 100vw;
+      max-height: 100vh;
+      width: 100vw;
+      height: 100vh;
+      margin: 0;
+      padding: 0;
+    }
+    .lightbox[open] { display: flex; align-items: center; justify-content: center; gap: 16px; }
+    .lightbox::backdrop { background: rgba(0, 0, 0, 0.88); }
+    .lightbox img {
+      max-width: min(420px, 78vw);
+      max-height: 90vh;
+      width: auto;
+      height: auto;
+      border-radius: 24px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+    .lb-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: none;
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .lb-btn:hover { background: rgba(255, 255, 255, 0.2); }
+    .lb-btn .icon { width: 22px; height: 22px; }
+    .lb-close { position: absolute; top: 16px; right: 16px; }
 
     /* ── Footer ── */
     footer {
-      padding: 40px 16px;
+      padding: 36px 24px 40px;
       border-top: 1px solid var(--border);
     }
     .footer-inner {
@@ -367,216 +329,261 @@
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      gap: 20px;
+      gap: 16px 24px;
       align-items: center;
       justify-content: space-between;
-    }
-    .footer-brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .footer-brand img { width: 28px; height: 28px; border-radius: 6px; opacity: 0.8; }
-    .footer-brand span { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
-    .footer-meta {
-      font-size: 0.8rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
-      display: flex;
-      flex-wrap: wrap;
-      gap: 16px;
-      align-items: center;
     }
-    .footer-meta .dot { opacity: 0.3; }
+    .footer-brand { display: flex; align-items: center; gap: 10px; }
+    .footer-brand img { width: 28px; height: 28px; border-radius: 6px; }
+    .footer-brand span { font-weight: 600; }
+    .footer-inner a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--border); }
+    .footer-inner a:hover { color: var(--text); text-decoration-color: currentColor; }
+    .footer-meta { display: flex; flex-wrap: wrap; gap: 8px 20px; }
 
     /* ── Responsive ── */
+    @media (max-width: 860px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 24px 72px; text-align: center; }
+      .hero h1, .hero-lede { margin-left: auto; margin-right: auto; }
+      .hero .install { justify-content: center; }
+      .hero .phone { max-width: 280px; margin: 0 auto; }
+      .audiences { grid-template-columns: 1fr; gap: 28px; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+      .feature .phone { max-width: 260px; }
+    }
     @media (max-width: 600px) {
-      .hero { padding: 40px 16px 56px; }
-      .hero-icon { width: 80px; height: 80px; border-radius: 18px; }
-      section { padding: 56px 16px; }
+      nav { padding: 16px 20px; }
+      section { padding: 64px 20px; }
+      .hero { padding: 20px 20px 64px; }
+      .features { grid-template-columns: 1fr; gap: 36px; }
+      .feature { flex-direction: row; align-items: flex-start; gap: 20px; }
+      .feature .phone { flex: 0 0 112px; border-radius: 16px; }
+      .lightbox[open] { gap: 8px; }
+      .lb-btn.lb-nav { position: absolute; bottom: 20px; }
+      .lb-prev { left: calc(50% - 56px); }
+      .lb-next { right: calc(50% - 56px); }
+      .lightbox img { max-width: 88vw; max-height: 78vh; }
     }
   </style>
 </head>
 <body>
 
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  </svg>
+
   <!-- Nav -->
   <nav>
-    <img src="logo.svg" alt="RoundTimerX icon">
+    <img src="logo.svg" alt="" width="32" height="32">
     <span class="wordmark">Round<span>Timer</span>X</span>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle color theme">
-      <i data-lucide="sun" class="icon-sun"></i>
-      <i data-lucide="moon" class="icon-moon"></i>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light theme">
+      <svg class="icon icon-sun" aria-hidden="true"><use href="#i-sun"/></svg>
+      <svg class="icon icon-moon" aria-hidden="true"><use href="#i-moon"/></svg>
     </button>
   </nav>
 
-  <!-- Hero -->
-  <section class="hero" style="padding-top:40px; padding-bottom:80px; max-width:700px; margin:0 auto; text-align:center;">
-    <img src="logo.svg" alt="RoundTimerX" class="hero-icon" />
-    <h1>Interval timer for<br><span>team sports &amp; workouts</span></h1>
-    <p>Build custom round sequences with audio cues, background timing, and a preset library — so you focus on the activity, not the clock.</p>
-    <div class="hero-actions">
-      <div class="play-badge-wrap">
-        <a href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx" target="_blank">
-          <img src="google-play-badge.svg" alt="Get it on Google Play" />
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Use cases -->
-  <section class="use-cases">
-    <div class="section-inner">
-      <p class="section-label">Use cases</p>
-      <h2 class="section-title">Built for any timed activity</h2>
-      <p class="section-subtitle">Whether you're coaching a game or running a solo workout, RoundTimerX handles the structure so you handle the action.</p>
-      <div class="use-case-grid">
-        <div class="use-case-card">
-          <span class="icon">🏀</span>
-          <h3>Basketball</h3>
-          <p>Quarters, halftime, timeouts, and warmup — configured exactly to your league's ruleset.</p>
-        </div>
-        <div class="use-case-card">
-          <span class="icon">⚽</span>
-          <h3>Other team sports</h3>
-          <p>Soccer, volleyball, hockey — model any game format with named periods and break sequences.</p>
-        </div>
-        <div class="use-case-card">
-          <span class="icon">🔥</span>
-          <h3>Personal workouts</h3>
-          <p>HIIT, circuits, or warm-up routines — text-to-speech announces each exercise as it starts.</p>
-        </div>
-        <div class="use-case-card">
-          <span class="icon">⏱</span>
-          <h3>Any timed activity</h3>
-          <p>If it involves timed rounds or stages, you can model it in RoundTimerX.</p>
+  <main>
+    <!-- Hero -->
+    <header class="hero">
+      <div>
+        <h1>Quarters, rotations and breaks on <span>one clock</span></h1>
+        <p class="hero-lede">RoundTimerX runs your game format step by step, for basketball, futsal, tabata and any workout done in rounds. A voice counts down the last seconds, a buzzer marks every change, and the timer keeps going with the screen off.</p>
+        <div class="install">
+          <a href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx" target="_blank" rel="noopener">
+            <img src="google-play-badge.svg" alt="Get it on Google Play" width="203" height="60">
+          </a>
         </div>
       </div>
-    </div>
-  </section>
+      <button class="phone" type="button" data-shot="0" aria-label="Enlarge screenshot: basketball game timer">
+        <img src="screenshots/web/live-game.webp" width="720" height="1280" fetchpriority="high"
+             alt="Basketball timer in the 1st quarter: 08:59 on the clock, 02:59 left in Rotation 1, Rotation 2 up next, finish at 19:53">
+      </button>
+    </header>
 
-  <!-- Features -->
-  <section>
-    <div class="section-inner">
-      <p class="section-label">Features</p>
-      <h2 class="section-title">Everything a timer should do</h2>
-      <p class="section-subtitle">RoundTimerX goes beyond a simple countdown — it manages the full structure of your activity.</p>
-      <div class="features-grid">
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="layers"></i></div>
-          <h3>Hierarchical round formats</h3>
-          <p>Build sequences of named rounds, short breaks, long breaks, and warmup steps. Group them and nest them — the structure mirrors your actual activity.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="clock"></i></div>
-          <h3>All time info at a glance</h3>
-          <p>See current period time, total active time, and full elapsed time simultaneously in one view, along with an overall progress bar and the next upcoming step.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="activity"></i></div>
-          <h3>Runs in the background</h3>
-          <p>A persistent foreground service keeps the timer running accurately when you switch to another app or turn off the screen. Never miss a transition.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="volume-2"></i></div>
-          <h3>Audio announcements</h3>
-          <p>Configurable buzzer and whistle sounds at period transitions. Text-to-speech announces round names so you always know what's next without looking at the screen.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="alarm-clock"></i></div>
-          <h3>Scheduled start</h3>
-          <p>Set the timer to start automatically at a specific future time or after a countdown delay. Useful for coordinated team activities.</p>
-        </div>
-
-        <div class="feature-card">
-          <div class="feature-icon"><i data-lucide="pencil-ruler"></i></div>
-          <h3>Preset Designer</h3>
-          <p>Create, name, and save unlimited custom timer routines. Load them instantly, duplicate and adjust for variations, or export to share with others.</p>
-        </div>
-
+    <!-- Who it's for -->
+    <section class="band" aria-labelledby="who-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="who-title">Made for whoever runs the clock</h2>
+        <!-- Sport icons: Noto Emoji (Google, Apache License 2.0), see icons/NOTICE.md -->
+        <ul class="audiences">
+          <li>
+            <h3><img src="icons/basketball.svg" alt="" width="32" height="32">Basketball</h3>
+            <p>Quarters, substitution rotations, short breaks, halftime and warmup, at your league's lengths. Pause the clock for a timeout and carry on where you stopped.</p>
+          </li>
+          <li>
+            <h3><img src="icons/football.svg" alt="" width="32" height="32">Other team sports</h3>
+            <p>Soccer, volleyball, hockey — model any game format with named periods and break sequences.</p>
+          </li>
+          <li>
+            <h3><img src="icons/fire.svg" alt="" width="32" height="32">Tabata and workouts</h3>
+            <p>Work and rest rounds for tabata, HIIT, circuits and boxing, with the last seconds of every interval counted aloud.</p>
+          </li>
+        </ul>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Screenshots -->
-  <section class="screenshots">
-    <div class="section-inner">
-      <p class="section-label">Screenshots</p>
-      <h2 class="section-title">See it in action</h2>
-      <p class="section-subtitle">RoundTimerX on Android — dark, focused, built for any sport or workout.</p>
-      <div class="screenshots-gallery">
-        <img src="screenshots/play_store/01_mid_game.png" alt="Basketball timer running during the 1st quarter, with progress, next step and finish time" data-lightbox>
-        <img src="screenshots/play_store/02_any_activity.png" alt="Tabata work interval counting down" data-lightbox>
-        <img src="screenshots/play_store/03_preset_designer.png" alt="Preset Designer showing a basketball game with nested periods" data-lightbox>
-        <img src="screenshots/play_store/04_routines.png" alt="Select Routine sheet with Basketball, Futsal and Tabata presets" data-lightbox>
-        <img src="screenshots/play_store/05_scheduled_start.png" alt="Schedule start dialog with 5, 10 and 15 minute options and an exact start time" data-lightbox>
-        <img src="screenshots/play_store/06_background_notification.png" alt="Timer notification with Pause, Next and Exit controls" data-lightbox>
+    <!-- Features -->
+    <section aria-labelledby="features-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="features-title">Set it up once, then keep your eyes on the court</h2>
+        <div class="features">
+
+          <article class="feature">
+            <div>
+              <h3>Your game format, step by step</h3>
+              <p>Build a routine from steps and groups: a quarter holds its rotations, a tabata block its work and rest intervals. Set the length, the sound (buzzer or whistle) and the countdown of every step.</p>
+              <p>Start from the Basketball, Futsal or Tabata preset, or make as many routines as you like. Duplicate, rename, import and export them to share with your team.</p>
+            </div>
+            <button class="phone" type="button" data-shot="1" aria-label="Enlarge screenshot: Preset Designer">
+              <img src="screenshots/web/preset-designer.webp" width="720" height="1280"
+                   alt="Preset Designer with a basketball game: a warmup, then a game group of quarters, short breaks and halftime">
+            </button>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Readable from the bench</h3>
+              <p>A big countdown for the current step, the overall progress of the game, what comes next and when the whole session will finish. The screen stays on while you are timing.</p>
+              <p>Short breaks inside a period can pause the clock with an alarm, or be skipped. Your choice.</p>
+            </div>
+            <button class="phone" type="button" data-shot="2" aria-label="Enlarge screenshot: tabata work interval">
+              <img src="screenshots/web/tabata-work.webp" width="720" height="1280"
+                   alt="Tabata routine counting down a work interval, with overall progress and the next step">
+            </button>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Keeps going in your pocket</h3>
+              <p>Lock the phone or switch apps: the timer keeps counting, the voice keeps counting down and the buzzer still sounds. Pause, skip to the next step or exit straight from the notification.</p>
+            </div>
+            <button class="phone" type="button" data-shot="3" aria-label="Enlarge screenshot: timer notification">
+              <img src="screenshots/web/notification.webp" width="720" height="1280"
+                   alt="Timer notification over the running game, with Pause, Next and Exit controls">
+            </button>
+          </article>
+
+          <article class="feature">
+            <div>
+              <h3>Starts on its own</h3>
+              <p>Schedule the start in 5, 10 or 15 minutes, or at an exact time of day. It fires even with the screen off, so the warm-up ends on time and the whole team starts together.</p>
+            </div>
+            <button class="phone" type="button" data-shot="4" aria-label="Enlarge screenshot: schedule start dialog">
+              <img src="screenshots/web/scheduled-start.webp" width="720" height="1280"
+                   alt="Schedule start dialog: start in 5, 10 or 15 minutes, start at an exact time, or cancel">
+            </button>
+          </article>
+
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Support -->
-  <section class="support">
-    <p>If RoundTimerX saves you time on the court or in the gym, consider supporting its development.</p>
-    <a class="bmc-btn" href="https://buymeacoffee.com/aleksanderis" target="_blank" rel="noopener">
-      ☕ Buy me a coffee
-    </a>
-  </section>
+    <!-- Closing install -->
+    <section class="band closing" aria-labelledby="closing-title">
+      <div class="section-inner">
+        <h2 class="section-title" id="closing-title">Set it up once. Trust it for the whole game.</h2>
+        <div class="install">
+          <a href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx" target="_blank" rel="noopener">
+            <img src="google-play-badge.svg" alt="Get it on Google Play" width="203" height="60">
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="support">
+      <p>If RoundTimerX saves you time on the court or in the gym, consider supporting its development.</p>
+      <a class="bmc-btn" href="https://buymeacoffee.com/aleksanderis" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+    </section>
+  </main>
 
   <!-- Lightbox -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true">
-    <button class="lightbox-close" aria-label="Close">&times;</button>
-    <img src="" alt="" id="lightbox-img">
-  </div>
+  <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
+    <button class="lb-btn lb-nav lb-prev" type="button" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="#i-left"/></svg></button>
+    <img src="screenshots/web/live-game.webp" alt="" id="lightbox-img" width="720" height="1280">
+    <button class="lb-btn lb-nav lb-next" type="button" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="#i-right"/></svg></button>
+    <button class="lb-btn lb-close" type="button" aria-label="Close preview"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </dialog>
 
   <!-- Footer -->
   <footer>
     <div class="footer-inner">
       <div class="footer-brand">
-        <img src="logo.svg" alt="">
+        <img src="logo.svg" alt="" width="28" height="28">
         <span>RoundTimerX</span>
       </div>
       <div class="footer-meta">
         <span>© 2026 RoundTimerX</span>
-        <span class="dot">·</span>
-        <a href="privacy.html" style="color:var(--text-muted);">Privacy Policy</a>
+        <a href="privacy.html">Privacy Policy</a>
       </div>
     </div>
   </footer>
 
   <script>
-    lucide.createIcons();
-    document.getElementById('theme-toggle').addEventListener('click', function() {
-      var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch(e) {}
-    });
+    (function() {
+      var root = document.documentElement;
+      var toggle = document.getElementById('theme-toggle');
+      function label() {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        toggle.setAttribute('aria-label', 'Switch to ' + next + ' theme');
+      }
+      label();
+      toggle.addEventListener('click', function() {
+        var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('theme', next); } catch (e) {}
+        label();
+      });
+    })();
 
     (function() {
       var lb = document.getElementById('lightbox');
       var lbImg = document.getElementById('lightbox-img');
-      function open(src, alt) {
-        lbImg.src = src;
-        lbImg.alt = alt;
-        lb.classList.add('open');
+      var shots = Array.prototype.slice.call(document.querySelectorAll('[data-shot]'));
+      var current = 0;
+      var opener = null;
+      if (typeof lb.showModal !== 'function') { return; }
+
+      function show(i) {
+        current = (i + shots.length) % shots.length;
+        var img = shots[current].querySelector('img');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+      }
+      function open(i, trigger) {
+        opener = trigger;
+        show(i);
+        lb.showModal();
         document.body.style.overflow = 'hidden';
+        lb.querySelector('.lb-close').focus();
       }
-      function close() {
-        lb.classList.remove('open');
+      lb.addEventListener('close', function() {
         document.body.style.overflow = '';
-      }
-      document.querySelectorAll('[data-lightbox]').forEach(function(img) {
-        img.addEventListener('click', function() { open(img.src, img.alt); });
+        if (opener) { opener.focus(); }
       });
-      lb.addEventListener('click', function(e) {
-        if (e.target !== lbImg) close();
+      shots.forEach(function(btn, i) {
+        btn.addEventListener('click', function() { open(i, btn); });
       });
-      document.querySelector('.lightbox-close').addEventListener('click', close);
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape') close();
+      lb.querySelector('.lb-prev').addEventListener('click', function() { show(current - 1); });
+      lb.querySelector('.lb-next').addEventListener('click', function() { show(current + 1); });
+      lb.querySelector('.lb-close').addEventListener('click', function() { lb.close(); });
+      lb.addEventListener('click', function(e) { if (e.target === lb) { lb.close(); } });
+      lb.addEventListener('keydown', function(e) {
+        if (e.key === 'ArrowLeft') { show(current - 1); }
+        if (e.key === 'ArrowRight') { show(current + 1); }
+      });
+      var startX = null;
+      lb.addEventListener('touchstart', function(e) { startX = e.touches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function(e) {
+        if (startX === null) { return; }
+        var dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 40) { show(current + (dx < 0 ? 1 : -1)); }
+        startX = null;
       });
     })();
   </script>

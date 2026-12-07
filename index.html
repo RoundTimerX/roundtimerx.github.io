@@ -225,8 +225,16 @@
       gap: 40px;
     }
     .audiences li { border-top: 2px solid var(--orange); padding-top: 18px; }
-    .audiences h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
-    .audiences img { display: block; width: 40px; height: 40px; margin-bottom: 14px; }
+    .audiences h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 10px;
+    }
+    .audiences h3 img { width: 32px; height: 32px; flex-shrink: 0; }
     .audiences p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
 
     /* ── Features grid ── */
@@ -404,18 +412,15 @@
         <!-- Sport icons: Noto Emoji (Google, Apache License 2.0), see icons/NOTICE.md -->
         <ul class="audiences">
           <li>
-            <img src="icons/basketball.svg" alt="" width="40" height="40">
-            <h3>Basketball</h3>
+            <h3><img src="icons/basketball.svg" alt="" width="32" height="32">Basketball</h3>
             <p>Quarters, substitution rotations, short breaks, halftime and warmup, at your league's lengths. Pause the clock for a timeout and carry on where you stopped.</p>
           </li>
           <li>
-            <img src="icons/football.svg" alt="" width="40" height="40">
-            <h3>Other team sports</h3>
+            <h3><img src="icons/football.svg" alt="" width="32" height="32">Other team sports</h3>
             <p>Soccer, volleyball, hockey — model any game format with named periods and break sequences.</p>
           </li>
           <li>
-            <img src="icons/fire.svg" alt="" width="40" height="40">
-            <h3>Tabata and workouts</h3>
+            <h3><img src="icons/fire.svg" alt="" width="32" height="32">Tabata and workouts</h3>
             <p>Work and rest rounds for tabata, HIIT, circuits and boxing, with the last seconds of every interval counted aloud.</p>
           </li>
         </ul>

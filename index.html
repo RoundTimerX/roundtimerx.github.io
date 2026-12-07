@@ -68,6 +68,8 @@
       --border:        #363535;
       --device:        #0E0E0E;
       --phone-edge:    1px solid #3A3939;
+      --app-orange:    #FE9900;
+      --on-orange:     #1B1B1B;
       --phone-shadow:  none;
       --radius:        14px;
       --radius-sm:     8px;
@@ -226,30 +228,49 @@
     .audiences h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
     .audiences p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
 
-    /* ── Feature rows ── */
-    .features { display: grid; gap: 112px; }
-    .feature {
+    /* ── Features grid ── */
+    .features {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 280px;
-      gap: clamp(48px, 10vw, 140px);
-      align-items: center;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 48px 32px;
     }
-    .feature:nth-child(even) { grid-template-columns: 280px minmax(0, 1fr); }
-    .feature:nth-child(even) .phone { order: -1; }
+    .feature { display: flex; flex-direction: column; gap: 24px; }
+    .feature .phone { order: -1; }
     .feature h3 {
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      line-height: 1.2;
-      margin-bottom: 14px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1.3;
+      margin-bottom: 8px;
     }
-    .feature p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.7; max-width: 32em; }
-    .feature p + p { margin-top: 12px; }
+    .feature p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
+    .feature p + p { margin-top: 10px; }
 
     /* ── Closing install ── */
     .closing { text-align: center; }
     .closing .section-title { margin: 0 auto 28px; }
     .closing .install { justify-content: center; }
+
+    /* ── Support ── */
+    .support { text-align: center; padding: 56px 24px; }
+    .support p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 20px; }
+    .bmc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--app-orange);
+      color: var(--on-orange);
+      font-weight: 700;
+      font-size: 0.95rem;
+      padding: 12px 22px;
+      border-radius: 10px;
+      letter-spacing: -0.01em;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .bmc-btn:hover { opacity: 0.88; }
+    @media (prefers-reduced-motion: no-preference) {
+      .bmc-btn:hover { transform: translateY(-1px); }
+    }
 
     /* ── Lightbox ── */
     .lightbox {
@@ -319,15 +340,16 @@
       .hero .install { justify-content: center; }
       .hero .phone { max-width: 280px; margin: 0 auto; }
       .audiences { grid-template-columns: 1fr; gap: 28px; }
-      .features { gap: 80px; }
-      .feature, .feature:nth-child(even) { grid-template-columns: 1fr; gap: 32px; }
-      .feature:nth-child(even) .phone { order: 0; }
-      .feature .phone { max-width: 260px; margin: 0 auto; }
+      .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px 32px; }
+      .feature .phone { max-width: 260px; }
     }
     @media (max-width: 600px) {
       nav { padding: 16px 20px; }
       section { padding: 64px 20px; }
       .hero { padding: 20px 20px 64px; }
+      .features { grid-template-columns: 1fr; gap: 36px; }
+      .feature { flex-direction: row; align-items: flex-start; gap: 20px; }
+      .feature .phone { flex: 0 0 112px; border-radius: 16px; }
       .lightbox[open] { gap: 8px; }
       .lb-btn.lb-nav { position: absolute; bottom: 20px; }
       .lb-prev { left: calc(50% - 56px); }
@@ -462,6 +484,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Support -->
+    <section class="support">
+      <p>If RoundTimerX saves you time on the court or in the gym, consider supporting its development.</p>
+      <a class="bmc-btn" href="https://buymeacoffee.com/aleksanderis" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+    </section>
   </main>
 
   <!-- Lightbox -->
@@ -479,7 +507,6 @@
         <img src="logo.svg" alt="" width="28" height="28">
         <span>RoundTimerX</span>
       </div>
-      <p>If RoundTimerX saves you time on the court or in the gym, you can <a href="https://buymeacoffee.com/aleksanderis" target="_blank" rel="noopener">buy me a coffee</a>.</p>
       <div class="footer-meta">
         <span>© 2026 RoundTimerX</span>
         <a href="privacy.html">Privacy Policy</a>

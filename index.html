@@ -225,7 +225,16 @@
       gap: 40px;
     }
     .audiences li { border-top: 2px solid var(--orange); padding-top: 18px; }
-    .audiences h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; }
+    .audiences h3 {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+    .audiences h3 .icon { width: 24px; height: 24px; stroke-width: 1.75; color: var(--accent-large); flex-shrink: 0; }
     .audiences p { color: var(--text-muted); font-size: 0.95rem; line-height: 1.65; }
 
     /* ── Features grid ── */
@@ -366,6 +375,9 @@
     <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
     <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
     <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-basketball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2v20M2 12h20"/><path d="M5.6 4.4c2 2 3 4.6 3 7.6s-1 5.6-3 7.6M18.4 4.4c-2 2-3 4.6-3 7.6s1 5.6 3 7.6"/></symbol>
+    <symbol id="i-football" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m12 7.2 4.4 3.2-1.7 5.1H9.3l-1.7-5.1z"/><path d="M12 7.2V2.4M16.4 10.4l4.5-1.5M14.7 15.5l2.8 3.9M9.3 15.5l-2.8 3.9M7.6 10.4 3.1 8.9"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
   </svg>
 
   <!-- Nav -->
@@ -402,15 +414,15 @@
         <h2 class="section-title" id="who-title">Made for whoever runs the clock</h2>
         <ul class="audiences">
           <li>
-            <h3>Basketball</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-basketball"/></svg>Basketball</h3>
             <p>Quarters, substitution rotations, short breaks, halftime and warmup, at your league's lengths. Pause the clock for a timeout and carry on where you stopped.</p>
           </li>
           <li>
-            <h3>Other team sports</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-football"/></svg>Other team sports</h3>
             <p>Soccer, volleyball, hockey — model any game format with named periods and break sequences.</p>
           </li>
           <li>
-            <h3>Tabata and workouts</h3>
+            <h3><svg class="icon" aria-hidden="true"><use href="#i-flame"/></svg>Tabata and workouts</h3>
             <p>Work and rest rounds for tabata, HIIT, circuits and boxing, with the last seconds of every interval counted aloud.</p>
           </li>
         </ul>

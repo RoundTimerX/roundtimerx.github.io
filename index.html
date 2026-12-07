@@ -201,7 +201,6 @@
     }
     .install a { display: inline-block; border-radius: 10px; }
     .install img { display: block; height: 60px; width: auto; }
-    .install-note { font-size: 0.875rem; color: var(--text-muted); }
 
     /* ── Section common ── */
     section { padding: 88px 24px; }
@@ -250,7 +249,7 @@
     /* ── Closing install ── */
     .closing { text-align: center; }
     .closing .section-title { margin: 0 auto 28px; }
-    .closing .install { justify-content: center; flex-direction: column; }
+    .closing .install { justify-content: center; }
 
     /* ── Lightbox ── */
     .lightbox {
@@ -315,7 +314,9 @@
 
     /* ── Responsive ── */
     @media (max-width: 860px) {
-      .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 24px 72px; }
+      .hero { grid-template-columns: 1fr; gap: 48px; padding: 24px 24px 72px; text-align: center; }
+      .hero h1, .hero-lede { margin-left: auto; margin-right: auto; }
+      .hero .install { justify-content: center; }
       .hero .phone { max-width: 280px; margin: 0 auto; }
       .audiences { grid-template-columns: 1fr; gap: 28px; }
       .features { gap: 80px; }
@@ -365,7 +366,6 @@
           <a href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx" target="_blank" rel="noopener">
             <img src="google-play-badge.svg" alt="Get it on Google Play" width="203" height="60">
           </a>
-          <span class="install-note">For Android 8.0 or newer</span>
         </div>
       </div>
       <button class="phone" type="button" data-shot="0" aria-label="Enlarge screenshot: basketball game timer">
@@ -459,7 +459,6 @@
           <a href="https://play.google.com/store/apps/details?id=com.callia.roundtimerx" target="_blank" rel="noopener">
             <img src="google-play-badge.svg" alt="Get it on Google Play" width="203" height="60">
           </a>
-          <span class="install-note">For Android 8.0 or newer</span>
         </div>
       </div>
     </section>
